@@ -7,8 +7,13 @@ const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
 
-// publicフォルダの中身を公開
-app.use(express.static(path.join(__dirname, 'public')));
+// ルート直下の静的ファイル（index.htmlなど）を公開
+app.use(express.static(__dirname));
+
+// トップページアクセス時に index.html を返す
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
 
 // オンライン要素用の通信処理（今後ここに機能を追加）
 io.on('connection', (socket) => {
